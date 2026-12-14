@@ -41,12 +41,13 @@ async function achicar(archivo: File): Promise<Blob> {
 
 let siguienteId = 1;
 
-export function FormProducto({ categorias }: { categorias: string[] }) {
+export function FormProducto({ subcategorias }: { subcategorias: Record<string, string[]> }) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [talles, setTalles] = useState<Talle[]>([]);
   const [nuevoTalle, setNuevoTalle] = useState("");
+  const [categoria, setCategoria] = useState("");
   const [preparando, setPreparando] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
@@ -124,6 +125,7 @@ export function FormProducto({ categorias }: { categorias: string[] }) {
       fotos.forEach((f) => URL.revokeObjectURL(f.url));
       setFotos([]);
       setTalles([]);
+      setCategoria("");
       router.refresh();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -151,22 +153,33 @@ export function FormProducto({ categorias }: { categorias: string[] }) {
       <div className="dos-columnas">
         <div className="campo">
           <label htmlFor="categoria">Categoría</label>
-          <select id="categoria" name="categoria" required defaultValue="">
+          <select id="categoria" name="categoria" required value={categoria} onChange={(e) => setCategoria(e.target.value)}>
             <option value="" disabled>Elegí…</option>
-            {categorias.map((c) => (
+            {Object.keys(subcategorias).map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </div>
         <div className="campo">
-          <label htmlFor="articulo">Artículo (opcional)</label>
-          <input id="articulo" name="articulo" maxLength={20} placeholder="Ej: 0331" />
+          <label htmlFor="subcategoria">Tipo</label>
+          <select id="subcategoria" name="subcategoria" required defaultValue="" key={categoria} disabled={!categoria}>
+            <option value="" disabled>{categoria ? "Elegí…" : "Primero la categoría"}</option>
+            {(subcategorias[categoria] ?? []).map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
         </div>
       </div>
 
-      <div className="campo">
-        <label htmlFor="precio">Precio en pesos</label>
-        <input id="precio" name="precio" required inputMode="numeric" placeholder="Ej: 45900" />
+      <div className="dos-columnas">
+        <div className="campo">
+          <label htmlFor="articulo">Artículo (opcional)</label>
+          <input id="articulo" name="articulo" maxLength={20} placeholder="Ej: 0331" />
+        </div>
+        <div className="campo">
+          <label htmlFor="precio">Precio en pesos</label>
+          <input id="precio" name="precio" required inputMode="numeric" placeholder="Ej: 45900" />
+        </div>
       </div>
 
       <div className="campo">

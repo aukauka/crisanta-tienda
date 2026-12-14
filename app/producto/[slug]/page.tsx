@@ -30,7 +30,7 @@ export default async function PaginaProducto({ params }: Props) {
           ))}
         </div>
         <div className="info">
-          <span className="etiqueta">{p.categoria}</span>
+          <span className="etiqueta">{p.subcategoria ? `${p.categoria} · ${p.subcategoria}` : p.categoria}</span>
           <h1>{p.nombre}</h1>
           <div className="precio">{pesos(p.precio)}</div>
           <p className="descripcion">{p.descripcion}</p>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { esAdmin } from "@/lib/admin";
 import { listarProductos } from "@/lib/catalogo";
-import { CATEGORIAS, skuDe } from "@/lib/productos";
+import { SUBCATEGORIAS, skuDe } from "@/lib/productos";
 import { almacen } from "@/lib/stock";
 import { pesos } from "@/lib/util";
 import { BotonQuitar, FormProducto } from "./FormProducto";
@@ -38,7 +38,7 @@ export default async function AdminProductos() {
       <p style={{ color: "var(--gris)", fontSize: 14, marginTop: -6 }}>
         Completá los datos, subí las fotos y apretá <strong>Publicar</strong>. Aparece en la tienda al instante.
       </p>
-      <FormProducto categorias={CATEGORIAS} />
+      <FormProducto subcategorias={SUBCATEGORIAS} />
 
       <h2>Cargados desde el panel</h2>
       {delPanel.length === 0 ? (
@@ -53,7 +53,7 @@ export default async function AdminProductos() {
                   {p.nombre}
                 </Link>
                 <div style={{ color: "var(--gris)", fontSize: 13 }}>
-                  {p.categoria} · {pesos(p.precio)} · Talles {p.talles.join(", ")} · Hay {total(p.slug, p.talles)}
+                  {p.categoria}{p.subcategoria ? ` · ${p.subcategoria}` : ""} · {pesos(p.precio)} · Talles {p.talles.join(", ")} · Hay {total(p.slug, p.talles)}
                 </div>
               </div>
               <BotonQuitar slug={p.slug} />

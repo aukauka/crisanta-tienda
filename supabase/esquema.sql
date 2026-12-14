@@ -49,6 +49,7 @@ create table if not exists productos (
   destacado    boolean not null default false,
   creado       timestamptz not null default now()
 );
+alter table productos add column if not exists subcategoria text;
 
 -- Depósito público de fotos de producto (cualquiera las puede ver;
 -- solo el servidor de la tienda puede subir o borrar).
@@ -152,36 +153,3 @@ grant execute on function reservar_orden(text, jsonb, jsonb, integer)    to serv
 grant execute on function cerrar_orden(text, text, text)                 to service_role;
 grant execute on function liberar_vencidas(integer)                      to service_role;
 revoke all on stock, movimientos, ordenes, productos from anon, authenticated;
-
--- Stock inicial de los productos de ejemplo (después se cambia desde /admin).
-insert into stock (sku, cantidad) values
-  ('remera-cruz-oversize__s', 4),
-  ('remera-cruz-oversize__m', 8),
-  ('remera-cruz-oversize__l', 6),
-  ('remera-cruz-oversize__xl', 2),
-  ('remera-basica-logo__s', 10),
-  ('remera-basica-logo__m', 12),
-  ('remera-basica-logo__l', 9),
-  ('remera-basica-logo__xl', 5),
-  ('buzo-hoodie-cruz__s', 3),
-  ('buzo-hoodie-cruz__m', 5),
-  ('buzo-hoodie-cruz__l', 5),
-  ('buzo-hoodie-cruz__xl', 1),
-  ('buzo-crewneck__s', 2),
-  ('buzo-crewneck__m', 6),
-  ('buzo-crewneck__l', 4),
-  ('buzo-crewneck__xl', 0),
-  ('pantalon-cargo__38', 3),
-  ('pantalon-cargo__40', 6),
-  ('pantalon-cargo__42', 5),
-  ('pantalon-cargo__44', 2),
-  ('jogger-frisa__s', 5),
-  ('jogger-frisa__m', 7),
-  ('jogger-frisa__l', 6),
-  ('jogger-frisa__xl', 3),
-  ('campera-puffer__s', 1),
-  ('campera-puffer__m', 3),
-  ('campera-puffer__l', 2),
-  ('campera-puffer__xl', 1),
-  ('gorra-bordada__único', 15)
-on conflict (sku) do nothing;

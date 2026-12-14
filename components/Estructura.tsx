@@ -12,7 +12,6 @@ export function Encabezado() {
         <div className="contenedor">
           <nav className="nav">
             <Link href="/tienda">Tienda</Link>
-            <Link href="/tienda?categoria=Buzos">Buzos</Link>
             <Link href="/tienda?categoria=Remeras">Remeras</Link>
             <Link href="/tienda?categoria=Pantalones">Pantalones</Link>
           </nav>
