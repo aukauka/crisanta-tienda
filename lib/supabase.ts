@@ -6,7 +6,10 @@ const CLAVE = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export const haySupabase = Boolean(SUPABASE_URL && CLAVE);
 
-const encabezados = () => ({ apikey: CLAVE!, Authorization: `Bearer ${CLAVE}` });
+// Las claves nuevas de Supabase ("sb_secret_...") van solo en "apikey".
+// Las viejas (service_role, que empiezan con "eyJ") van también como Bearer.
+const encabezados = (): Record<string, string> =>
+  CLAVE?.startsWith("eyJ") ? { apikey: CLAVE, Authorization: `Bearer ${CLAVE}` } : { apikey: CLAVE ?? "" };
 
 /** Pide algo a la base de datos (API REST de Supabase). */
 export async function pedir(ruta: string, init: RequestInit = {}) {
