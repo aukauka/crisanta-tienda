@@ -176,6 +176,8 @@ h1, h2, h3, .titulo {
   border: 1px solid var(--linea); padding: 8px 16px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .filtros a.activo { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.filtros.sub { margin-top: -22px; }
+.filtros.sub a { font-size: 11px; padding: 6px 12px; }
 
 /* ── Producto ──────────────────────────────── */
 .ficha { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; padding: 40px 0 90px; }

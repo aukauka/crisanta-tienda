@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { esAdmin } from "@/lib/admin";
 import { borrarFotos, borrarProducto, crearProducto, guardarFoto, listarProductos } from "@/lib/catalogo";
-import { aSlug, CATEGORIAS, skuDe, type Categoria, type Producto } from "@/lib/productos";
+import { aSlug, CATEGORIAS, SUBCATEGORIAS, skuDe, type Categoria, type Producto } from "@/lib/productos";
 import { almacen } from "@/lib/stock";
 
 // Alta y baja de productos desde el panel /admin/productos.
@@ -27,6 +27,7 @@ export async function POST(req: Request) {
   const nombre = texto(form.get("nombre"), 100);
   const articulo = texto(form.get("articulo"), 20);
   const categoria = texto(form.get("categoria"), 30) as Categoria;
+  const subcategoria = texto(form.get("subcategoria"), 40);
   const precio = Math.round(Number(texto(form.get("precio"), 12).replace(/[.\s$]/g, "").replace(",", ".")));
   const descripcion = texto(form.get("descripcion"), 2000);
   const extras = texto(form.get("detalles"), 1500)
@@ -38,6 +39,7 @@ export async function POST(req: Request) {
 
   if (!nombre) return error("Falta el nombre");
   if (!CATEGORIAS.includes(categoria)) return error("Elegí una categoría");
+  if (!SUBCATEGORIAS[categoria].includes(subcategoria)) return error("Elegí el tipo de prenda");
   if (!(precio > 0) || precio > 10_000_000) return error("Revisá el precio (solo números, sin puntos)");
 
   let talles: { talle: string; cantidad: number }[];
@@ -86,6 +88,7 @@ export async function POST(req: Request) {
     slug,
     nombre,
     categoria,
+    subcategoria,
     precio,
     descripcion,
     detalles: [...(articulo ? [`Art. ${articulo.replace(/^art\.?\s*/i, "")}`] : []), ...extras],

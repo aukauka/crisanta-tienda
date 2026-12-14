@@ -15,6 +15,7 @@ type FilaProducto = {
   slug: string;
   nombre: string;
   categoria: Producto["categoria"];
+  subcategoria: string | null;
   precio: number;
   descripcion: string;
   detalles: string[];
@@ -23,7 +24,7 @@ type FilaProducto = {
   destacado: boolean;
 };
 
-const aProducto = (f: FilaProducto): Producto => ({ ...f, stockInicial: {}, delPanel: true });
+const aProducto = (f: FilaProducto): Producto => ({ ...f, subcategoria: f.subcategoria ?? undefined, stockInicial: {}, delPanel: true });
 
 const g = globalThis as unknown as { __crisantaCatalogo?: Producto[] };
 const memoria = () => (g.__crisantaCatalogo ??= []);
@@ -70,6 +71,7 @@ export async function crearProducto(p: Producto) {
     slug: p.slug,
     nombre: p.nombre,
     categoria: p.categoria,
+    subcategoria: p.subcategoria ?? null,
     precio: p.precio,
     descripcion: p.descripcion,
     detalles: p.detalles,
