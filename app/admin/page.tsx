@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { CruzCrisanta } from "@/components/Logo";
 import { esAdmin, usaClaveDePrueba } from "@/lib/admin";
 import { pagoReal } from "@/lib/mercadopago";
-import { buscarSku, todosLosSkus } from "@/lib/productos";
+import Link from "next/link";
+import { listarProductos, todosLosSkus } from "@/lib/catalogo";
 import { almacen, MINUTOS_RESERVA } from "@/lib/stock";
 import { fechaCorta, pesos } from "@/lib/util";
 import { salir } from "./acciones";
@@ -36,15 +37,17 @@ export default async function Admin() {
   }
 
   await almacen.liberarVencidas(MINUTOS_RESERVA);
-  const [stock, movimientos, ordenes] = await Promise.all([
+  const [stock, movimientos, ordenes, catalogo] = await Promise.all([
     almacen.leerStock(),
     almacen.listarMovimientos(40),
     almacen.listarOrdenes(20),
+    listarProductos(),
   ]);
-  const filas = todosLosSkus().map((f) => ({ ...f, cantidad: stock[f.sku] ?? 0 }));
+  const skus = await todosLosSkus(catalogo);
+  const filas = skus.map((f) => ({ ...f, cantidad: stock[f.sku] ?? 0 }));
   const opciones = filas.map((f) => ({ sku: f.sku, texto: `${f.producto.nombre} · ${f.talle}`, cantidad: f.cantidad }));
   const nombreSku = (sku: string) => {
-    const s = buscarSku(sku);
+    const s = skus.find((x) => x.sku === sku);
     return s ? `${s.producto.nombre} · ${s.talle}` : sku;
   };
 
@@ -52,9 +55,14 @@ export default async function Admin() {
     <div className="contenedor admin">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20 }}>
         <h1>Panel de stock</h1>
-        <form action={salir}>
-          <button className="mini borde">Salir</button>
-        </form>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <Link href="/admin/productos" className="mini" style={{ display: "inline-flex", alignItems: "center" }}>
+            Productos
+          </Link>
+          <form action={salir}>
+            <button className="mini borde">Salir</button>
+          </form>
+        </div>
       </div>
 
       {(almacen.nombre === "prueba" || !pagoReal || usaClaveDePrueba) && (

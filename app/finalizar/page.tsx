@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { LineasCarrito, useCarrito } from "@/components/Carrito";
 import { pesos } from "@/lib/util";
-import { buscarSku } from "@/lib/productos";
+import { skuDe } from "@/lib/productos";
 import { ConsultarAlternativa } from "@/components/ConsultarAlternativa";
 
 export default function Finalizar() {
@@ -40,8 +40,8 @@ export default function Finalizar() {
         if (Array.isArray(datos.sinStock)) {
           setAgotados(
             datos.sinStock.map((sku: string) => {
-              const s = buscarSku(sku);
-              return s ? `${s.producto.nombre} talle ${s.talle}` : sku;
+              const l = lineas.find((x) => skuDe(x.slug, x.talle) === sku);
+              return l ? `${l.nombre} talle ${l.talle}` : sku;
             }),
           );
         }

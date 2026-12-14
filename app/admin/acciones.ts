@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { abrirSesion, cerrarSesion, claveCorrecta, esAdmin } from "@/lib/admin";
-import { buscarSku } from "@/lib/productos";
+import { buscarSku } from "@/lib/catalogo";
 import { almacen, type Origen } from "@/lib/stock";
 
 export async function entrar(_: unknown, form: FormData) {
@@ -25,7 +25,7 @@ export async function ajustarStock(_: RespuestaAjuste, form: FormData): Promise<
   const tipo = String(form.get("tipo") ?? "");
   const cantidad = Math.trunc(Number(form.get("cantidad")));
   const nota = String(form.get("nota") ?? "").slice(0, 200);
-  const item = buscarSku(sku);
+  const item = await buscarSku(sku);
   if (!item) return { error: "Elegí un producto y talle" };
   if (!(cantidad > 0)) return { error: "Poné una cantidad mayor a cero" };
 

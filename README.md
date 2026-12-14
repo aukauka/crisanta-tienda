@@ -12,6 +12,7 @@ Sitio propio para vender por menor, con cobro por Mercado Pago y un **stock úni
 | `/finalizar` | Datos del cliente y botón para pagar con Mercado Pago |
 | `/compra/...` | Confirmación de la compra |
 | `/admin` | **Panel de stock** (con clave): ver stock, descontar ventas por mayor, ver compras |
+| `/admin/productos` | **Cargar productos nuevos** (con clave): fotos, nombre, precio, talles con su stock y descripción |
 
 ## Cómo funciona el stock
 
@@ -51,11 +52,12 @@ Para pasar a modo real se cargan estas claves en Cloudflare (**Workers & Pages >
 
 Las claves de Cloudflare se aplican al guardar. La única excepción es `NEXT_PUBLIC_WHATSAPP`, que se carga en **Settings > Build > Variables and secrets** y necesita una nueva publicación (Deployments > *Retry build*, o cualquier cambio en GitHub).
 
-## Cómo cambiar productos y fotos
+## Cómo cargar productos y fotos
 
-- Los productos están en [`lib/productos.ts`](lib/productos.ts): nombre, precio, talles, descripción y fotos.
-- Las fotos van en `public/productos/`. Hoy hay imágenes de relleno; se reemplazan por `.jpg` reales y se cambia el nombre en la lista.
-- Al agregar un producto nuevo, su stock arranca en 0: se carga desde `/admin` con *"Entró mercadería nueva"*.
+- **Desde el panel (lo normal):** entrar a `/admin`, tocar **Productos** y completar el formulario. Las fotos se pueden sacar o elegir desde el celular; se achican solas antes de subirse. El producto aparece en la tienda al apretar **Publicar**, con el stock de cada talle ya cargado. Desde la misma pantalla se puede quitar de la tienda.
+  - Necesita Supabase conectado (paso 1 de abajo). En modo de prueba se puede probar, pero lo cargado se borra solo al rato.
+  - Los datos se guardan en la tabla `productos` de Supabase y las fotos en su depósito `fotos` (plan gratis: 1 GB, alcanza para miles de fotos).
+- **Productos escritos en el código:** los que ya estaban están en [`lib/productos.ts`](lib/productos.ts), con sus fotos en `public/productos/`. Esos se cambian editando el código.
 
 ## Para el futuro bot de WhatsApp
 
