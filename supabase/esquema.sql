@@ -1,6 +1,7 @@
 -- ─────────────────────────────────────────────────────────────
 --  Base de datos de stock de Crisanta (Supabase)
---  Se pega completo en Supabase > SQL Editor > Run. Una sola vez.
+--  Se pega completo en Supabase > SQL Editor > Run.
+--  Se puede volver a correr sin perder nada (por ejemplo, si se agregó algo nuevo).
 -- ─────────────────────────────────────────────────────────────
 
 -- Stock: una fila por producto + talle (sku). Nunca puede quedar en negativo.
@@ -34,11 +35,33 @@ create table if not exists ordenes (
   actualizado  timestamptz not null default now()
 );
 
+-- Productos cargados desde el panel /admin/productos.
+-- (Los que están escritos en el código de la tienda no van acá.)
+create table if not exists productos (
+  slug         text primary key,
+  nombre       text not null,
+  categoria    text not null,
+  precio       integer not null check (precio > 0),
+  descripcion  text not null default '',
+  detalles     jsonb not null default '[]',
+  talles       jsonb not null default '[]',
+  imagenes     jsonb not null default '[]',
+  destacado    boolean not null default false,
+  creado       timestamptz not null default now()
+);
+
+-- Depósito público de fotos de producto (cualquiera las puede ver;
+-- solo el servidor de la tienda puede subir o borrar).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fotos', 'fotos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
 -- Nadie de afuera puede leer ni escribir las tablas directo:
 -- solo el servidor de la tienda, con la clave secreta.
 alter table stock       enable row level security;
 alter table movimientos enable row level security;
 alter table ordenes     enable row level security;
+alter table productos   enable row level security;
 
 -- Suma o resta stock de forma segura. Si no alcanza, falla con SIN_STOCK.
 create or replace function ajustar_stock(

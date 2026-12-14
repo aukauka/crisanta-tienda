@@ -1,7 +1,7 @@
 // Modo de prueba: el stock vive en la memoria del servidor.
 // Sirve para mirar la tienda funcionando, pero se reinicia solo cada tanto.
 // Para uso real hay que conectar Supabase (ver README).
-import { todosLosSkus } from "@/lib/productos";
+import { skusDelCodigo } from "@/lib/productos";
 import type { AlmacenStock, Movimiento, Orden, Origen } from "./tipos";
 
 type Estado = {
@@ -16,7 +16,7 @@ const g = globalThis as unknown as { __crisantaPrueba?: Estado };
 function estado(): Estado {
   if (!g.__crisantaPrueba) {
     const stock = new Map<string, number>();
-    for (const { sku, producto, talle } of todosLosSkus()) {
+    for (const { sku, producto, talle } of skusDelCodigo()) {
       stock.set(sku, producto.stockInicial[talle] ?? 0);
     }
     g.__crisantaPrueba = { stock, ordenes: new Map(), movimientos: [], siguienteId: 1 };
@@ -85,7 +85,8 @@ export const almacenPrueba: AlmacenStock = {
 
   async ajustar(sku, cambio, origen, motivo) {
     const e = estado();
-    if (!e.stock.has(sku)) return { ok: false, error: "Ese producto/talle no existe" };
+    // Igual que en la base real: sumar a un talle nuevo lo crea; restar a uno que no existe, no.
+    if (!e.stock.has(sku) && cambio <= 0) return { ok: false, error: "Ese producto/talle no tiene stock" };
     const nuevo = (e.stock.get(sku) ?? 0) + cambio;
     if (nuevo < 0) return { ok: false, error: `No alcanza el stock (hay ${e.stock.get(sku)})` };
     e.stock.set(sku, nuevo);

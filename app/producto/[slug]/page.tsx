@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { productoPorSlug, skuDe } from "@/lib/productos";
+import { skuDe } from "@/lib/productos";
+import { productoPorSlug } from "@/lib/catalogo";
 import { almacen } from "@/lib/stock";
 import { pesos } from "@/lib/util";
 import { ElegirTalle } from "./ElegirTalle";
@@ -10,12 +11,12 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = productoPorSlug((await params).slug);
+  const p = await productoPorSlug((await params).slug);
   return { title: p?.nombre ?? "Producto" };
 }
 
 export default async function PaginaProducto({ params }: Props) {
-  const p = productoPorSlug((await params).slug);
+  const p = await productoPorSlug((await params).slug);
   if (!p) notFound();
   const stock = await almacen.leerStock();
   const porTalle = Object.fromEntries(p.talles.map((t) => [t, stock[skuDe(p.slug, t)] ?? 0]));

@@ -1,6 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  CATÁLOGO DE PRODUCTOS
-//  Para agregar, quitar o cambiar un producto, se edita esta lista.
+//  CATÁLOGO DE PRODUCTOS FIJOS (escritos en el código)
+//  Los productos nuevos se cargan desde el panel /admin/productos y
+//  se guardan en Supabase. Esta lista queda para los que ya estaban.
+//  Para cambiar uno de estos, se edita esta lista.
 //  - "slug" es el nombre corto que aparece en la dirección web.
 //  - "precio" va en pesos, sin puntos.
 //  - "imagenes" son archivos dentro de /public/productos.
@@ -22,6 +24,8 @@ export type Producto = {
   imagenes: string[];
   destacado?: boolean;
   stockInicial: Record<string, number>;
+  /** true si se cargó desde el panel (se puede quitar desde ahí). */
+  delPanel?: boolean;
 };
 
 export const CATEGORIAS: Categoria[] = ["Remeras", "Buzos", "Pantalones", "Camperas", "Accesorios"];
@@ -173,19 +177,18 @@ export function skuDe(slug: string, talle: string) {
   return `${slug}__${talle}`.toLowerCase();
 }
 
-export function productoPorSlug(slug: string) {
-  return productos.find((p) => p.slug === slug);
-}
-
-export function buscarSku(sku: string) {
-  for (const p of productos) {
-    for (const t of p.talles) {
-      if (skuDe(p.slug, t) === sku) return { producto: p, talle: t };
-    }
-  }
-  return undefined;
-}
-
-export function todosLosSkus() {
+/** Combinaciones producto + talle de la lista fija (para el stock inicial del modo de prueba). */
+export function skusDelCodigo() {
   return productos.flatMap((p) => p.talles.map((t) => ({ sku: skuDe(p.slug, t), producto: p, talle: t })));
+}
+
+/** Pasa un nombre a un texto apto para la dirección web: "Remera Básica" → "remera-basica". */
+export function aSlug(texto: string) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
 }

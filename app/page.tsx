@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CruzCrisanta } from "@/components/Logo";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { CATEGORIAS, productos, skuDe } from "@/lib/productos";
+import { CATEGORIAS, skuDe } from "@/lib/productos";
+import { listarProductos } from "@/lib/catalogo";
 import { almacen } from "@/lib/stock";
 
 export const dynamic = "force-dynamic";
 
 export default async function Inicio() {
-  const stock = await almacen.leerStock();
+  const [stock, productos] = await Promise.all([almacen.leerStock(), listarProductos()]);
   const disponible = (slug: string, talles: string[]) =>
     talles.reduce((s, t) => s + (stock[skuDe(slug, t)] ?? 0), 0);
   const destacados = productos.filter((p) => p.destacado);

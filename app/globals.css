@@ -290,3 +290,29 @@ h1, h2, h3, .titulo {
 .alternativa strong { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
 .alternativa p { margin: 0 0 6px; color: var(--gris); font-size: 14px; }
 .alternativa .boton { height: 46px; }
+
+/* Carga de productos desde el panel */
+.form-producto { max-width: 720px; gap: 4px; }
+.form-producto .campo { margin-bottom: 10px; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 500px) { .dos-columnas { grid-template-columns: 1fr; } }
+.admin-ok { background: #e6f2e6; border: 1px solid #b7d6b7; padding: 14px 18px; font-size: 14px; margin-bottom: 10px; }
+.admin-ok a { text-decoration: underline; }
+.fotos-carga { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.foto-carga { position: relative; aspect-ratio: 4 / 5; background: var(--suave); border: 1px solid var(--linea); overflow: hidden; }
+.foto-carga img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-carga .portada-tag { position: absolute; top: 6px; left: 6px; background: var(--tinta); color: var(--papel); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; }
+.foto-botones { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; background: rgba(255,255,255,.88); }
+.foto-botones button { flex: 1; height: 32px; border: 0; background: none; cursor: pointer; font-size: 13px; }
+.foto-botones button:disabled { opacity: 0.25; cursor: default; }
+.foto-agregar { aspect-ratio: 4 / 5; border: 1px dashed var(--tinta); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; cursor: pointer; background: var(--blanco); padding: 8px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.talles-carga { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 8px; }
+.talle-carga { display: flex; align-items: center; gap: 6px; border: 1px solid var(--linea); background: var(--blanco); padding: 4px 4px 4px 10px; }
+.talle-carga span { min-width: 40px; font-weight: 500; }
+.talle-carga input { width: 64px; height: 34px; border: 1px solid var(--linea); padding: 0 8px; }
+.talle-carga button { margin-left: auto; border: 0; background: none; cursor: pointer; color: var(--gris); width: 28px; height: 34px; }
+.lista-productos { display: grid; gap: 8px; }
+.fila-producto { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; background: var(--blanco); border: 1px solid var(--linea); padding: 10px; }
+.fila-producto img { width: 56px; height: 70px; object-fit: cover; background: var(--suave); }
+@media (max-width: 560px) { .fila-producto { grid-template-columns: 56px 1fr; } .fila-producto > :last-child { grid-column: 1 / -1; } }

@@ -2,30 +2,8 @@
 // Todas las operaciones que cambian stock pasan por funciones de la base
 // (ver supabase/esquema.sql), así dos ventas al mismo tiempo nunca
 // pueden dejar el stock en negativo.
+import { pedir } from "@/lib/supabase";
 import type { AlmacenStock, EstadoOrden, Movimiento, Orden } from "./tipos";
-
-const URL_BASE = process.env.SUPABASE_URL?.replace(/\/$/, "");
-const CLAVE = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-async function pedir(ruta: string, init: RequestInit = {}) {
-  const res = await fetch(`${URL_BASE}/rest/v1/${ruta}`, {
-    ...init,
-    cache: "no-store",
-    headers: {
-      apikey: CLAVE!,
-      Authorization: `Bearer ${CLAVE}`,
-      "Content-Type": "application/json",
-      ...(init.headers ?? {}),
-    },
-  });
-  const texto = await res.text();
-  const datos = texto ? JSON.parse(texto) : null;
-  if (!res.ok) {
-    const mensaje: string = datos?.message ?? `Error ${res.status}`;
-    throw new Error(mensaje);
-  }
-  return datos;
-}
 
 const rpc = (fn: string, args: Record<string, unknown>) =>
   pedir(`rpc/${fn}`, { method: "POST", body: JSON.stringify(args) });

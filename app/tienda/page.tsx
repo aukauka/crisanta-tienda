@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { CATEGORIAS, productos, skuDe } from "@/lib/productos";
+import { CATEGORIAS, skuDe } from "@/lib/productos";
+import { listarProductos } from "@/lib/catalogo";
 import { almacen } from "@/lib/stock";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Tienda" };
 
 export default async function Tienda({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
   const { categoria } = await searchParams;
-  const stock = await almacen.leerStock();
+  const [stock, productos] = await Promise.all([almacen.leerStock(), listarProductos()]);
   const lista = categoria ? productos.filter((p) => p.categoria === categoria) : productos;
 
   return (

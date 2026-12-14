@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { productoPorSlug, skuDe } from "@/lib/productos";
+import { skuDe } from "@/lib/productos";
+import { listarProductos } from "@/lib/catalogo";
 import { almacen, MINUTOS_RESERVA, type Cliente, type ItemOrden } from "@/lib/stock";
 import { crearPreferencia, pagoReal, urlDelSitio } from "@/lib/mercadopago";
 
@@ -21,8 +22,9 @@ export async function POST(req: Request) {
 
   // 1. Armamos el carrito con los precios del servidor (no los del navegador).
   const items: ItemOrden[] = [];
+  const catalogo = await listarProductos();
   for (const i of pedido.items ?? []) {
-    const p = productoPorSlug(i.slug);
+    const p = catalogo.find((x) => x.slug === i.slug);
     const cantidad = Math.floor(Number(i.cantidad));
     if (!p || !p.talles.includes(i.talle) || !(cantidad > 0) || cantidad > 20) {
       return NextResponse.json({ error: "Hay un producto que ya no está disponible" }, { status: 400 });
