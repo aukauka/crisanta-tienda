@@ -17,6 +17,7 @@ export function TarjetaProducto({ p, disponible }: { p: Producto; disponible: nu
       </div>
       <div className="nombre">{p.nombre}</div>
       <div className="precio">{pesos(p.precio)}</div>
+      {p.colores && p.colores.length > 1 && <div className="colores-tarjeta">{p.colores.length} colores</div>}
     </Link>
   );
 }

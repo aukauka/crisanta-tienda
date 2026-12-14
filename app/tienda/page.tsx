@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { CATEGORIAS, SUBCATEGORIAS, skuDe, type Categoria } from "@/lib/productos";
+import { CATEGORIAS, SUBCATEGORIAS, skuDe, variantes, type Categoria } from "@/lib/productos";
 import { listarProductos } from "@/lib/catalogo";
 import { almacen } from "@/lib/stock";
 
@@ -48,7 +48,7 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<{
           <TarjetaProducto
             key={p.slug}
             p={p}
-            disponible={p.talles.reduce((s, t) => s + (stock[skuDe(p.slug, t)] ?? 0), 0)}
+            disponible={variantes(p).reduce((s, t) => s + (stock[skuDe(p.slug, t)] ?? 0), 0)}
           />
         ))}
       </div>
