@@ -28,6 +28,29 @@ export const CATEGORIAS: Categoria[] = ["Remeras", "Buzos", "Pantalones", "Campe
 
 export const productos: Producto[] = [
   {
+    slug: "wide-leg-jean-celeste",
+    nombre: "Wide Leg Jean Elastizado Celeste",
+    categoria: "Pantalones",
+    precio: 49800,
+    descripcion:
+      "El celeste lavado que no puede faltar en tu placard. Tiro alto que estiliza, pierna amplia que cae recta hasta los pies y un tono claro, fresco y luminoso, ideal para los días de sol. Las costuras en contraste y la etiqueta de cuero Crisanta le suman ese detalle artesanal que lo hace especial. Combinalo con una remera básica y zapatillas blancas, o con una camisa y sandalias para una salida.",
+    detalles: [
+      "Art. 0329",
+      "Denim elastizado, celeste lavado",
+      "Tiro alto, pierna wide leg (amplia y recta)",
+      "Cinco bolsillos y costuras en contraste",
+      "Etiqueta de cuero Crisanta en la cintura",
+    ],
+    talles: ["24", "26", "28", "30", "32", "34"],
+    imagenes: [
+      "/productos/wide-leg-jean-celeste-1.jpg",
+      "/productos/wide-leg-jean-celeste-2.jpg",
+      "/productos/wide-leg-jean-celeste-3.jpg",
+    ],
+    destacado: true,
+    stockInicial: { "24": 2, "26": 3, "28": 3, "30": 3, "32": 2, "34": 2 },
+  },
+  {
     slug: "wide-leg-jean-azul-intenso",
     nombre: "Wide Leg Jean Elastizado Azul Intenso",
     categoria: "Pantalones",
