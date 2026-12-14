@@ -12,6 +12,8 @@
 
 export type Categoria = "Remeras" | "Pantalones";
 
+export type Color = { nombre: string; imagenes: string[] };
+
 export type Producto = {
   slug: string;
   nombre: string;
@@ -22,6 +24,8 @@ export type Producto = {
   detalles: string[];
   talles: string[];
   imagenes: string[];
+  /** Si viene en varios colores: cada color con sus fotos. El stock se lleva por color y talle. */
+  colores?: Color[];
   destacado?: boolean;
   stockInicial: Record<string, number>;
   /** true si se cargó desde el panel (se puede quitar desde ahí). */
@@ -95,7 +99,7 @@ export function skuDe(slug: string, talle: string) {
 
 /** Combinaciones producto + talle de la lista fija (para el stock inicial del modo de prueba). */
 export function skusDelCodigo() {
-  return productos.flatMap((p) => p.talles.map((t) => ({ sku: skuDe(p.slug, t), producto: p, talle: t })));
+  return productos.flatMap((p) => variantes(p).map((t) => ({ sku: skuDe(p.slug, t), producto: p, talle: t })));
 }
 
 /** Pasa un nombre a un texto apto para la dirección web: "Remera Básica" → "remera-basica". */
@@ -107,4 +111,14 @@ export function aSlug(texto: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
+}
+
+/** Nombre de una variante con color, ej. "Negro · S". Es lo que se guarda como "talle" en el carrito y el stock. */
+export function variante(color: string | null | undefined, talle: string) {
+  return color ? `${color} · ${talle}` : talle;
+}
+
+/** Todas las combinaciones que se venden (talles, o color + talle si tiene colores). */
+export function variantes(p: Pick<Producto, "talles" | "colores">) {
+  return p.colores?.length ? p.colores.flatMap((c) => p.talles.map((t) => variante(c.nombre, t))) : p.talles;
 }

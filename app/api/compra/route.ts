@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { skuDe } from "@/lib/productos";
+import { skuDe, variantes } from "@/lib/productos";
 import { listarProductos } from "@/lib/catalogo";
 import { almacen, MINUTOS_RESERVA, type Cliente, type ItemOrden } from "@/lib/stock";
 import { crearPreferencia, pagoReal, urlDelSitio } from "@/lib/mercadopago";
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   for (const i of pedido.items ?? []) {
     const p = catalogo.find((x) => x.slug === i.slug);
     const cantidad = Math.floor(Number(i.cantidad));
-    if (!p || !p.talles.includes(i.talle) || !(cantidad > 0) || cantidad > 20) {
+    if (!p || !variantes(p).includes(i.talle) || !(cantidad > 0) || cantidad > 20) {
       return NextResponse.json({ error: "Hay un producto que ya no está disponible" }, { status: 400 });
     }
     items.push({ sku: skuDe(p.slug, i.talle), nombre: p.nombre, talle: i.talle, cantidad, precio: p.precio });

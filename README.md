@@ -12,7 +12,7 @@ Sitio propio para vender por menor, con cobro por Mercado Pago y un **stock úni
 | `/finalizar` | Datos del cliente y botón para pagar con Mercado Pago |
 | `/compra/...` | Confirmación de la compra |
 | `/admin` | **Panel de stock** (con clave): ver stock, descontar ventas por mayor, ver compras |
-| `/admin/productos` | **Cargar productos nuevos** (con clave): fotos, nombre, precio, talles con su stock y descripción |
+| `/admin/productos` | **Cargar productos nuevos** (con clave): fotos, nombre, precio, talles con su stock y descripción. Si viene en varios colores, cada color lleva sus fotos y su stock por talle (en la ficha, al elegir el color cambian las fotos) |
 
 ## Cómo funciona el stock
 

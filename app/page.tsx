@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CruzCrisanta } from "@/components/Logo";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { CATEGORIAS, skuDe } from "@/lib/productos";
+import { CATEGORIAS, skuDe, variantes } from "@/lib/productos";
 import { listarProductos } from "@/lib/catalogo";
 import { almacen } from "@/lib/stock";
 
@@ -41,7 +41,7 @@ export default async function Inicio() {
           </div>
           <div className="grilla">
             {destacados.map((p) => (
-              <TarjetaProducto key={p.slug} p={p} disponible={disponible(p.slug, p.talles)} />
+              <TarjetaProducto key={p.slug} p={p} disponible={disponible(p.slug, variantes(p))} />
             ))}
           </div>
         </div>

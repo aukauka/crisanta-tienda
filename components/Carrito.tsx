@@ -110,7 +110,7 @@ export function LineasCarrito({ editable = true }: { editable?: boolean }) {
           <img src={l.imagen} alt="" />
           <div>
             <div className="n">{l.nombre}</div>
-            <div className="t">Talle {l.talle}</div>
+            <div className="t">{l.talle.includes(" · ") ? l.talle.replace(" · ", " · Talle ") : `Talle ${l.talle}`}</div>
             {editable ? (
               <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}>
                 <div className="cantidad" style={{ height: 34 }}>

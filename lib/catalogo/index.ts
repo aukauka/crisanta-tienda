@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { productos as productosFijos, skuDe, type Producto } from "@/lib/productos";
+import { productos as productosFijos, skuDe, variantes, type Color, type Producto } from "@/lib/productos";
 import { borrarArchivos, haySupabase, pedir, rutaDeFoto, subirArchivo } from "@/lib/supabase";
 
 // ─────────────────────────────────────────────────────────────
@@ -20,11 +20,24 @@ type FilaProducto = {
   descripcion: string;
   detalles: string[];
   talles: string[];
-  imagenes: string[];
+  /** Lista de fotos; si el producto tiene colores, lista de { color, fotos } (así no hace falta otra columna). */
+  imagenes: (string | { color: string; fotos: string[] })[];
   destacado: boolean;
 };
 
-const aProducto = (f: FilaProducto): Producto => ({ ...f, subcategoria: f.subcategoria ?? undefined, stockInicial: {}, delPanel: true });
+const aProducto = (f: FilaProducto): Producto => {
+  const colores: Color[] = f.imagenes
+    .filter((x): x is { color: string; fotos: string[] } => typeof x === "object" && x !== null)
+    .map((x) => ({ nombre: x.color, imagenes: x.fotos }));
+  return {
+    ...f,
+    subcategoria: f.subcategoria ?? undefined,
+    imagenes: colores.length ? colores.flatMap((c) => c.imagenes) : (f.imagenes as string[]),
+    colores: colores.length ? colores : undefined,
+    stockInicial: {},
+    delPanel: true,
+  };
+};
 
 const g = globalThis as unknown as { __crisantaCatalogo?: Producto[] };
 const memoria = () => (g.__crisantaCatalogo ??= []);
@@ -46,7 +59,7 @@ export async function productoPorSlug(slug: string) {
 
 export async function todosLosSkus(lista?: Producto[]) {
   return (lista ?? (await listarProductos())).flatMap((p) =>
-    p.talles.map((t) => ({ sku: skuDe(p.slug, t), producto: p, talle: t })),
+    variantes(p).map((t) => ({ sku: skuDe(p.slug, t), producto: p, talle: t })),
   );
 }
 
@@ -76,7 +89,7 @@ export async function crearProducto(p: Producto) {
     descripcion: p.descripcion,
     detalles: p.detalles,
     talles: p.talles,
-    imagenes: p.imagenes,
+    imagenes: p.colores?.length ? p.colores.map((c) => ({ color: c.nombre, fotos: c.imagenes })) : p.imagenes,
     destacado: Boolean(p.destacado),
   };
   if (!haySupabase) {
