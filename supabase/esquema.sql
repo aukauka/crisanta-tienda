@@ -142,6 +142,17 @@ revoke execute on function reservar_orden(text, jsonb, jsonb, integer)    from p
 revoke execute on function cerrar_orden(text, text, text)                 from public, anon, authenticated;
 revoke execute on function liberar_vencidas(integer)                      from public, anon, authenticated;
 
+-- Permisos: solo el servidor de la tienda (rol service_role) usa la base.
+-- Se dan a mano porque el proyecto se creó sin "acceso automático a tablas nuevas".
+grant usage on schema public to service_role;
+grant select, insert, update, delete on stock, movimientos, ordenes, productos to service_role;
+grant usage, select on sequence movimientos_id_seq to service_role;
+grant execute on function ajustar_stock(text, integer, text, text, text) to service_role;
+grant execute on function reservar_orden(text, jsonb, jsonb, integer)    to service_role;
+grant execute on function cerrar_orden(text, text, text)                 to service_role;
+grant execute on function liberar_vencidas(integer)                      to service_role;
+revoke all on stock, movimientos, ordenes, productos from anon, authenticated;
+
 -- Stock inicial de los productos de ejemplo (después se cambia desde /admin).
 insert into stock (sku, cantidad) values
   ('remera-cruz-oversize__s', 4),
