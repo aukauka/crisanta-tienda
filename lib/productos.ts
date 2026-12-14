@@ -33,7 +33,7 @@ export const productos: Producto[] = [
     categoria: "Pantalones",
     precio: 45900,
     descripcion:
-      "Ese jean que vas a querer usar todos los días. Tiro alto que marca la cintura, pierna amplia que cae recta hasta el piso y un azul profundo que combina con todo. El denim elastizado acompaña cada movimiento sin perder la forma, así que es tan cómodo como lindo. Las costuras en contraste y la etiqueta de cuero Crisanta le dan ese toque artesanal que lo hace único. Llevalo con zapatillas y remera para el día, o con tacos y blazer para la noche.",
+      "Ese jean que vas a querer usar todos los días. Tiro alto que marca la cintura, pierna amplia que cae recta hasta los pies y un azul profundo que combina con todo. Las costuras en contraste y la etiqueta de cuero Crisanta le dan ese toque artesanal que lo hace único. Llevalo con zapatillas y remera para el día, o con tacos y blazer para la noche.",
     detalles: [
       "Art. 0330",
       "Denim elastizado, azul intenso",
