@@ -14,6 +14,7 @@ export function Encabezado() {
             <Link href="/tienda">Tienda</Link>
             <Link href="/tienda?categoria=Buzos">Buzos</Link>
             <Link href="/tienda?categoria=Remeras">Remeras</Link>
+            <Link href="/tienda?categoria=Pantalones">Pantalones</Link>
           </nav>
           <Link href="/" className="marca" aria-label="Crisanta, inicio">
             <CruzCrisanta className="cruz" />
