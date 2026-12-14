@@ -38,7 +38,7 @@ Para pasar a modo real se cargan estas claves en Cloudflare (**Workers & Pages >
 2. Ir a **SQL Editor**, pegar todo el contenido de [`supabase/esquema.sql`](supabase/esquema.sql) y apretar **Run**.
 3. Ir a **Project Settings > API** y copiar en Cloudflare:
    - `SUPABASE_URL` = *Project URL*
-   - `SUPABASE_SERVICE_ROLE_KEY` = la clave *service_role* (es secreta)
+   - `SUPABASE_SERVICE_ROLE_KEY` = la clave secreta (*secret key*, empieza con `sb_secret_`; en proyectos viejos, la *service_role*)
 
 ### 2. Mercado Pago (Checkout Pro)
 1. Entrar a [Mercado Pago Developers](https://www.mercadopago.com.ar/developers/panel/app) y crear una aplicación (tipo *Pagos online*, *Checkout Pro*).
