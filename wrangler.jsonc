@@ -8,5 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Las variables cargadas a mano en Cloudflare no se borran al publicar.
+  "keep_vars": true,
+  "vars": {
+    "SUPABASE_URL": "https://zefbecwseavavxhukmvf.supabase.co"
+  }
 }
